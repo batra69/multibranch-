@@ -2,14 +2,23 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven-3.9'
+        // These names MUST match Jenkins Global Tool Configuration
         jdk 'JDK-11'
+        maven 'Maven-3.9'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Verify Java & Maven') {
+            steps {
+                sh 'java -version'
+                sh 'mvn -version'
             }
         }
 
@@ -34,10 +43,10 @@ pipeline {
 
     post {
         success {
-            echo "Build successful for branch: ${env.BRANCH_NAME}"
+            echo "✅ Build SUCCESS for branch: ${env.BRANCH_NAME}"
         }
         failure {
-            echo "Build failed for branch: ${env.BRANCH_NAME}"
+            echo "❌ Build FAILED for branch: ${env.BRANCH_NAME}"
         }
     }
 }
